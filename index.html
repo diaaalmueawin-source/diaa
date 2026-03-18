@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مَمْلَكَةُ الحُبِّ الأَبَدِيَّةِ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-black: #0a0a0a; --deep-maroon: #800000; --light-gray: #d1d1d1;
+            --scan-green: #00ff41; --soft-text: #ffffff; --gold-glow: #ffd700;
+            --error-red: #ff0000; --user-msg: #1a1a1a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body { 
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; 
+            font-family: 'Amiri', serif; color: var(--soft-text); overflow: hidden; padding: 10px;
+        }
+        .card {
+            background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(15px);
+            padding: 20px 15px; border-radius: 25px; border: 2px solid var(--deep-maroon);
+            box-shadow: 0 0 30px rgba(128, 0, 0, 0.2); text-align: center; width: 100%; max-width: 380px;
+            max-height: 90vh; overflow-y: auto; position: relative; z-index: 10; scrollbar-width: none;
+        }
+        .card::-webkit-scrollbar { display: none; }
+        .hidden { display: none !important; }
+        h2 { font-family: 'Reem Kufi', sans-serif; margin-bottom: 15px; font-size: clamp(1.1rem, 5vw, 1.4rem); color: var(--gold-glow); }
+        .input-group { margin-bottom: 12px; text-align: right; }
+        .input-group label { display: block; color: var(--light-gray); margin-bottom: 4px; font-size: 0.85rem; font-weight: bold; }
+        .input-group input { width: 100%; padding: 12px; background: rgba(128, 0, 0, 0.05); border: 1px solid var(--deep-maroon); border-radius: 12px; color: var(--soft-text); text-align: center; outline: none; font-size: 1rem; }
+        .menu-btn { background: linear-gradient(135deg, #200000 0%, #000000 100%); border: 1px solid var(--deep-maroon); padding: 14px; border-radius: 15px; color: var(--soft-text); font-family: 'Reem Kufi', sans-serif; cursor: pointer; margin-bottom: 12px; width: 100%; font-size: 1rem; }
+        .royal-back-btn { background: linear-gradient(to right, #4d0000, #000); border: 1px solid var(--gold-glow); margin-top: 15px; font-size: 0.85rem; color: var(--soft-text); padding: 10px; border-radius: 50px; cursor: pointer; width: 85%; font-family: 'Reem Kufi', sans-serif; }
+        .tree-wrapper { position: relative; height: clamp(350px, 70vh, 500px); width: 100%; margin-top: 5px; display: flex; justify-content: center; }
+        .tree-svg { width: 100%; height: 100%; }
+        .leaf { position: absolute; border-radius: 15px; padding: 5px 10px; font-size: clamp(0.75rem, 3vw, 0.9rem); color: #fff; font-weight: bold; animation: treeFloat 3s infinite ease-in-out; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        @keyframes treeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        .node-top { top: 0%; left: 50%; transform: translateX(-50%); background: gold; color: #000; width: 60%; border-radius: 20px; z-index: 6; }
+        .node-diaa { bottom: 12%; right: 2%; background: #004e92; }
+        .node-mona { bottom: 12%; left: 2%; background: #800000; }
+        .node-dream { bottom: 32%; left: 50%; transform: translateX(-50%); background: linear-gradient(to right, #6a11cb, #2575fc); width: 65%; }
+        .node-child1 { top: 38%; right: 2%; background: #1565c0; } 
+        .node-girl { top: 18%; left: 50%; transform: translateX(-50%); background: #c2185b; } 
+        .node-child2 { top: 38%; left: 2%; background: #2e7d32; } 
+        .chat-container { height: 260px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--deep-maroon); border-radius: 15px; background: rgba(0,0,0,0.3); margin-bottom: 10px; }
+        .message { max-width: 85%; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; text-align: right; }
+        .msg-diaa { align-self: flex-start; background: var(--deep-maroon); border-bottom-right-radius: 2px; }
+        .msg-user { align-self: flex-end; background: var(--user-msg); border: 1px solid #333; border-bottom-left-radius: 2px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 140px; overflow-y: auto; padding: 5px; }
+        .opt-btn { background: #111; border: 1px solid rgba(255, 215, 0, 0.3); color: white; padding: 8px 4px; border-radius: 8px; font-family: 'Amiri'; font-size: 0.75rem; cursor: pointer; }
+        .typing { font-style: italic; font-size: 0.7rem; color: var(--gold-glow); height: 15px; display: none; margin-bottom: 5px; }
+        #sky-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .corporate-scanner { margin: 10px auto; width: 90px; height: 100px; background: #000; border: 2px solid var(--deep-maroon); border-radius: 20px; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .corporate-scanner.active { border-color: var(--scan-green); box-shadow: 0 0 15px var(--scan-green); }
+        .scan-line { position: absolute; width: 100%; height: 3px; background: var(--scan-green); top: -10%; display: none; animation: scanMove 1.5s infinite linear; }
+        @keyframes scanMove { 0% { top: 0%; } 100% { top: 100%; } }
+        .finger-svg { width: 50px; fill: var(--deep-maroon); }
+        .corporate-scanner.active .finger-svg { fill: var(--scan-green); }
+        .corporate-scanner.active .scan-line { display: block; }
+        @keyframes page-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        .page-shake { animation: page-shake 0.3s ease-in-out; }
+        .scanner-label { font-size: 0.95rem; color: var(--gold-glow); margin-top: 15px; font-family: 'Reem Kufi', sans-serif; }
+    </style>
+</head>
+<body onload="autoLoginCheck()">
+
+<canvas id="sky-canvas"></canvas>
+
+<div class="page-container" style="width: 100%; display: flex; justify-content: center; align-items: center;">
+    <div class="card" id="loginPage">
+        <h2>مَمْلَكَةُ الحُبِّ الأَبَدِيَّةِ</h2>
+        <div class="input-group"><label>👑 مَقَام المَلِك</label><input type="text" id="kingName" placeholder="اكتبي اسم جوزك"></div>
+        <div class="input-group"><label>👸 سُمُوّ المَلِكَة</label><input type="text" id="queenName" placeholder="اكتبي اسمك يا ملكة"></div>
+        <div class="input-group"><label>🔐 الباسورد يا ملكتي</label><input type="password" id="secretPass" placeholder="••••••••"></div>
+        <div style="font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px;"><input type="checkbox" id="rememberLogin"> <label for="rememberLogin">حفظ تسجيل الدخول لمدة 24 ساعه</label></div>
+        
+        <div class="scanner-label">بصمة الملكة منى</div>
+        <div class="corporate-scanner" id="scannerBox" onmousedown="handleAuthStart()" onmouseup="handleAuthStop()" ontouchstart="handleAuthStart()" ontouchend="handleAuthStop()"><div class="scan-line"></div><svg class="finger-svg" viewBox="0 0 512 512"><path d="M256,0C114.62,0,0,114.62,0,256s114.62,256,256,256,256-114.62,256-256S397.38,0,256,0Zm0,464c-114.87,0-208-93.13-208-208S141.13,48,256,48s208,93.13,208,208S370.87,464,256,464Zm-32-336c-44.11,0-80,35.89-80,80v48c0,8.84,7.16,16,16,16s16-7.16,16-16v-48c0-26.47,21.53-48,48-48s48,21.53,48,48v160c0,26.47-21.53,48-48,48s-48-21.53-48-48v-32c0-8.84-7.16-16-16-16s-16,7.16-16,16v32c0,44.11,35.89,80,80,80s80-35.89,80-80V208C336,163.89,300.11,128,256,128Zm-64,80c0-8.84-7.16-16-16-16s-16,7.16-16,16v48c0,52.94,43.06,96,96,96s96-43.06,96-96v-48c0-8.84-7.16-16-16-16s-16,7.16-16,16v48c0,35.29-28.71,64-64,64s-64-28.71-64-64Z"/></svg></div>
+        <div id="statusText" style="font-size: 0.8rem; margin-top: 5px;">اضغطي مطولاً يابنوتي</div>
+        <div id="holdTip" style="font-size: 0.75rem; color: var(--scan-green); display:none;">متشيليش صباعك يابنوتي</div>
+    </div>
+
+    <div class="card hidden" id="menuPage">
+        <h2>عَالَمُ المَلِكَةِ مُنَى ❤️</h2>
+        <div class="menu-list">
+            <button class="menu-btn" onclick="window.location.href='secrets.html'">🔒 أَسْرَارُنَا المَكْنُونَة 🤫</button>
+            <button class="menu-btn" onclick="openChatLock()">💬 شَات جَوْزِك ضِيَاء 🧸</button>
+            <button class="menu-btn" onclick="openTree()">🌳 شَجَرَةُ حَيَاتِنَا ✨</button>
+            <button class="royal-back-btn" onclick="confirmLogout()">تسجيل الخروج ↩️</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="chatLockPage">
+        <h2>🔒 قفل الشات</h2>
+        <p style="font-size: 0.9rem; margin-bottom: 15px;">لازم تكتبي كود الأمان يا ملكتي</p>
+        <div class="input-group"><input type="text" id="chatPassCode" placeholder="اكتبي: بحبك يا بابا"></div>
+        <button class="menu-btn" onclick="checkChatLock()">دخول 🔓</button>
+        <div id="chatLockError" style="color: var(--error-red); font-size: 0.85rem; margin-top: -5px; margin-bottom: 10px; display: none;">الكود غلط يا ملكتي 🥺</div>
+        <button class="royal-back-btn" style="margin-top: 40px;" onclick="closeChatLock()">رجوع للقائمة ↩️</button>
+    </div>
+
+    <div class="card hidden" id="chatPage">
+        <h2 style="font-size: 1.1rem;">دردشة مع الملك ضياء 👑</h2>
+        <div class="chat-container" id="chat-box"><div class="message msg-diaa">أهلاً يا ست البنات.. وحشتيني يا قلب ضياء ❤️</div></div>
+        <div id="typing-indicator" class="typing">ضياء يكتب الآن...</div>
+        <div class="options-grid" id="options-list"></div>
+        <button class="royal-back-btn" onclick="closeChat()">رجوع للقائمة ↩️</button>
+    </div>
+
+    <div class="card hidden" id="treePage">
+        <h2>شَجَرَةُ مَمْلَكَتِنَا ✨</h2>
+        <div class="tree-wrapper">
+            <svg class="tree-svg" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet">
+                <path d="M100,300 L100,120" stroke="#4d2600" stroke-width="8" fill="none" />
+                <path d="M100,220 Q140,200 170,180" stroke="#4d2600" stroke-width="4" fill="none" />
+                <path d="M100,220 Q60,200 30,180" stroke="#4d2600" stroke-width="4" fill="none" />
+                <path d="M100,170 Q150,150 180,110" stroke="#4d2600" stroke-width="4" fill="none" />
+                <path d="M100,170 Q50,150 20,110" stroke="#4d2600" stroke-width="4" fill="none" />
+                <path d="M100,120 Q100,80 100,40" stroke="#4d2600" stroke-width="4" fill="none" />
+                <path d="M100,140 Q130,120 150,90" stroke="#4d2600" stroke-width="2" fill="none" opacity="0.4" />
+                <path d="M100,140 Q70,120 50,90" stroke="#4d2600" stroke-width="2" fill="none" opacity="0.4" />
+            </svg>
+            <div class="leaf node-top">حياة سعيدة ابديه يا بنوتت بابا 🕊️</div>
+            <div class="leaf node-diaa">ضياء 👑</div>
+            <div class="leaf node-mona">منى 👸</div>
+            <div class="leaf node-dream">حلمنا نتجوز أن شاء الله 💍</div>
+            <div class="leaf node-child1">ابننا الأول 👶</div>
+            <div class="leaf node-child2">ابننا الثاني 👶</div>
+            <div class="leaf node-girl">بنتنا 🎀</div>
+        </div>
+        <button class="royal-back-btn" onclick="closeTree()">رجوع للقائمة ↩️</button>
+    </div>
+</div>
+
+<script>
+    // جميع السكربتات ونظام الـ 200 رد المانع للتكرار تظل كما هي تماماً في النسخة السابقة
+    const get = id => document.getElementById(id);
+    let scanTimer;
+    const replyMemory = {};
+
+    const chatData = [
+        { q: "بتحبني قد إيه؟", answers: ["بحبك قد النجوم اللي في السما يا بنوتي.", "حبي ليكي ملوش نهاية ولا حدود.", "أنتي الحب الأول والأخير في حياتي.", "بحبك أكتر من نفسي يا منى.", "حبك في قلبي بيزيد كل ثانية.", "أنتي كل دنيتي وما فيها.", "بحبك قد البحر وسمكاته.", "لو وزعوا حبي ليكي على العالم هيفيض.", "أنتي أغلى من حياتي عندي.", "بحبك حب ملوش وصف.", "قلبي محفور فيه اسمك بس.", "أنتي النفس اللي طالع وداخل مني.", "بحبك يا ست البنات فوق ما تتخيلي.", "أنتي أجمل حاجة حصلت في عمري.", "حبي ليكي هو اللي مخليني عايش.", "لو طلبوا روحي فداكي هديها ليكِ.", "أنتي ملكة قلبي وحبي الأبدي.", "بحبك لآخر يوم في عمري.", "حبك هو الرزق اللي شكرت ربنا عليه.", "بموت فيكي يا بنوتة ضياء."] },
+        { q: "زعلان مني؟", answers: ["أزعل من روحي؟ مستحيل.", "قلبي مبيعرفش يزعل منك أبداً.", "أنتي رضايا، والرضا مبيزعلش.", "لو العالم كله زعلني ضحكتك بتراضيني.", "مقدرش أشوفك زعلانة فما بالك أزعل منك؟", "أنتي بنتي الصغيرة، حد يزعل من بنته؟", "زعلك غالي عليا أوي.", "مفيش زعل بيننا، في حب بس.", "أنتي النور اللي في عيني، أزعل منك إزاي؟", "لو غلطتي في حقي، مسامحك قبل ما تتكلمي.", "قلبي ملكك، وهو دايماً معاكي مش ضدك.", "أنتي أغلى من أي زعل.", "كلمة واحدة منك بتنسيني أي حاجة.", "أنا سندك مش اللي يزعل منك.", "أنتي طيبة قلبي، حد يزعل من طيبته؟", "زعلك أصعب حاجة ممكن أحس بيها.", "أنا هنا عشان أسعدك وبس.", "مفيش مكان للزعل في مملكتنا.", "أنتي حبيبتي للأبد، والزعل ممنوع.", "صالحيني بابتسامة وهنسى كل حاجة."] },
+        { q: "نفسك في إيه؟", answers: ["نفسي نكون في بيتنا ونقفل الباب علينا.", "حلمي أشوفك أسعد واحدة في الدنيا.", "نفسي أكبر وأعجز وأنا ماسك إيدك.", "أتمنى أصحى كل يوم على وشك الجميل.", "نفسي أحقق لك كل اللي بتتمنيه.", "حلمي نلف العالم سوا يا بنوتي.", "نفسي نفضل سوا لآخر العمر.", "أتمنى ربنا يبارك في حبنا دايماً.", "نفسي أكون سبب ضحكتك كل يوم.", "حلمي أشوف أولادنا شبهك في جمالك.", "نفسي أكون السند اللي عمره ما يميل.", "أتمنى يوم فرحنا ييجي بسرعة.", "نفسي أخدك في حضني وأنسى العالم.", "حلمي نبني حياة مفيهاش غير الفرح.", "نفسي أكون الزوج اللي يستاهلك.", "أتمنى أفضل بطل في عينك دايماً.", "نفسي أشوفك دايماً ناجحة ومنورة.", "حلمي إننا نفضل نحب بعض كأننا لسه في أول يوم.", "نفسي أكون الأمان ليكي في كل وقت.", "أتمنى أفضل أحبك لآخر نفس."] },
+        { q: "قولي كلمة حلوة", answers: ["أنتي أجمل رزق بعته ربنا ليا.", "ضحكتك هي اللي بتحلي أيامي.", "يا ست البنات، أنتي مفيش زيك.", "عمرك ما كنتي مجرد حبيبة، أنتي الروح.", "وجودك في حياتي هو الأمان.", "يا ملكة قلبي، بموت فيكي.", "أنتي النور اللي بيطلع في ضلمتي.", "يا بنوتي، أنتي قطعة من الجنة.", "كلك حنية وجمال يا منى.", "أنتي اللي خلتيني أعرف معنى الحب.", "يا أغلى من نور عيني.", "ضحكتك بتخلي قلبي يرقص.", "أنتي قمري اللي بينور سمايا.", "يا وش الخير والسعادة عليا.", "أنتي أجمل وردة في بستان حياتي.", "يا ملكتي، أنتي فوق كل الوصف.", "صوتك هو المزيكا اللي بحب أسمعها.", "أنتي الحلم اللي اتحقق.", "يا طيبة القلب، يا منى.", "بقولها بقلبي: بحبك يا روح ضياء."] },
+        { q: "أنا حلوة؟", answers: ["أنتي أجمل ست شافتها عيني.", "القمر بيغير من جمالك يا منى.", "أنتي ملكة جمال قلبي وعالمي.", "جمالك ملوش وصف في الكتب.", "أنتي أحلى بنوتة في الكون كله.", "مفيش في جمالك ولا رقتك اتنين.", "أنتي زي الملاك اللي نزل الأرض.", "ملامحك هي اللي بترد الروح.", "أنتي أحلى بكتير مما تتخيلي.", "جمالك طبيعي وبياخد العقل.", "أنتي أجمل حاجة عيني شفتها.", "عنيكي فيها سحر ملوش نهاية.", "أنتي في عيني أحلى واحدة في الدنيا.", "الجمال اتخلق عشانك أنتي.", "أنتي منورة حياتي بجمالك.", "كل حتة فيكي أحلى من التانية.", "أنتي أيقونة الجمال في قلبي.", "جمالك بيزيد كل ما بتكبري.", "أنتي القمر اللي بيمشي على الأرض.", "أنتي أحلى ست وبنت في العالم."] },
+        { q: "وحشتك؟", answers: ["وحشتيني لدرجة الوجع في قلبي.", "كل ثانية بتعدي من غيرك بتكون صعبة.", "وحشتيني لدرجة إني مش عارف أفكر في غيرك.", "الشوق ليكي مبيخلصش أبداً.", "بتوحشيني وأنتي لسه سايبة إيدي.", "وحشتيني يا بنوتة ضياء أوي.", "الدنيا من غيرك بتبقى باهتة وملهاش طعم.", "نفسي أشوفك دلوقتي وأخدك في حضني.", "وحشتني ضحكتك وكلامك وحنيتك.", "غيابك عن عيني بيخلي اليوم طويل.", "وحشتيني أكتر مما تتصوري.", "كل ركن في المكان بيفكرني بيكي.", "أنتي دايماً على بالي حتى وأنا نايم.", "وحشتيني يا روحي، يا رب نكون سوا دايماً.", "البيت من غيرك غريب وموحش.", "وحشتيني يا ملكتي الغالية.", "نفسي الوقت يسرع عشان أشوفك.", "وحشتيني يا منى، يا أغلى الناس.", "مشتاق لعينيكي اللي بتنسيني همومي.", "وحشتيني بجد يا قلب بابا."] },
+        { q: "مين أنا بالنسبة لك؟", answers: ["أنتي دنيتي وكل اللي ليا.", "بالنسبة لي أنتي الأمان والحب.", "أنتي بنتي الصغيرة وحبيبتي ومراتي.", "أنتي الروح اللي بعيش بيها.", "أنتي السند اللي بتسند عليه.", "بالنسبة لي أنتي النور في طريقي.", "أنتي كل حاجة حلوة في حياتي.", "أنتي شريكة عمري وحلمي.", "بالنسبة لي أنتي الملكة وأنا خدامك.", "أنتي النفس اللي بيخرج مني.", "أنتي الراحة بعد التعب.", "بالنسبة لي أنتي أغلى من كنوز العالم.", "أنتي الوطن اللي برجعله دايماً.", "أنتي حكايتي اللي بفتخر بيها.", "بالنسبة لي أنتي سبب فرحتي.", "أنتي اللي كملتي نصي التاني.", "أنتي العيلة والحضن الدافي.", "بالنسبة لي أنتي المعنى الحقيقي للحب.", "أنتي عيني اللي بشوف بيها الدنيا.", "أنتي ببساطة: كل حياتي."] },
+        { q: "بتفكر في إيه دلوقتي؟", answers: ["بفكر فيكي وفي جمالك.", "بفكر في اليوم اللي هنجمع فيه سوا.", "بفكر إزاي أسعدك أكتر وأكتر.", "بفكر في أولادنا ومستقبلنا الجميل.", "بفكر في ضحكتك اللي بتنور يومي.", "بفكر في كلامك اللي بيطمن قلبي.", "بفكر إني أد إيه محظوظ بيكي.", "بفكر نخرج فين لما نتجوز.", "بفكر في الأكلة اللي هتعمليها ليا.", "بفكر إزاي ربنا كافئني بيكي.", "بفكر في ذكرياتنا سوا وببتسم.", "بفكر في لون عينيكي وسحره.", "بفكر في بكرة اللي هيكون أحلى بيكي.", "بفكر في كل كلمة قولتيها ليا.", "بفكر في مفاجأة أعملها ليكي.", "بفكر فيكي يا ملكتي وبس.", "بفكر إني ملمسك وأخدك في حضني.", "بفكر في اسم أولادنا سوا.", "بفكر في الشقة وديكورها اللي هتعمليه.", "بفكر إني بحبك أكتر من أي وقت فات."] },
+        { q: "هتفضل جنبي دايماً؟", answers: ["وعد عليا هفضل جنبك لآخر نفس.", "أنا سندك وضهرك وعمرى ما هسيبك.", "هفضل حمايتك وأمانك في كل وقت.", "لو العالم كله سابك أنا جنبك.", "مقدرش أكون في حتة تانية غير معاكي.", "هفضل أحبك وأهتم بيكي طول العمر.", "أنا ملكك للأبد يا ست البنات.", "مكاني دايماً هو جنبك وبين إيديكي.", "هفضل جنبك في الحلوة والمرة.", "أنا قوتك لما تضعفي، أنا جنبك.", "عمر المسافات ما هتبعدني عنك.", "هفضل جنبك لحد ما نكبر ونعجز سوا.", "أنا حارسك الشخصي يا ملكتي.", "جنبك هو المكان الوحيد اللي بحس فيه بالراحة.", "هفضل جنبك وأدعمك في كل أحلامك.", "حبنا أقوى من أي ظروف، هفضل معاكي.", "أنا قلبك التاني اللي مستحيل يسيبك.", "هفضل جنبك لحد ما يحين وقت رحيلي عن الدنيا.", "انتي في قلبي، والقلب مبيسيبش صاحبه.", "طبعاً يا بنوتي، ماليش غيرك."] },
+        { q: "شايفني إزاي في مستقبلك؟", answers: ["شايفك زوجتي الصالحة وأم أولادي.", "شايفك الست اللي هكبر معاها.", "شايفك منورة بيتنا بضحكتك.", "مستقبلي ملوش ملامح من غيرك.", "شايفك الملكة اللي بتدير حياتنا بحب.", "شايفك السكن والهدوء في بيتنا.", "شايفك أنجح واحدة وبفتخر بيكي.", "شايفك بتدخل الفرحة في قلبي كل يوم.", "مستقبلي هو أنتي يا منى.", "شايفك بتكبري في عيني كل يوم.", "شايفك شريكة كفاحي ونجاحي.", "شايفك بتعلمي ولادنا الحنية اللي فيكي.", "شايفك الحضن اللي برجعله من تعب الشغل.", "مستقبلي معاكي هو الجنة على الأرض.", "شايفك دايماً جميلة وفي أحسن حال.", "شايفك في كل خطوة بخطيها قدام.", "شايفك النور اللي بيوجهني للصح.", "شايفك معايا في الجنة إن شاء الله.", "شايفك حبيبة العمر كله.", "شايفك ببساطة: نصي التاني للأبد."] }
+    ];
+
+    function autoLoginCheck() {
+        const expiry = localStorage.getItem('loginExpiry');
+        if (expiry && new Date().getTime() < expiry) { get('loginPage').style.display = "none"; get('menuPage').classList.remove('hidden'); }
+        initStars(); initChatOptions();
+    }
+    function initStars() {
+        const canvas = get('sky-canvas'); const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        function draw() { ctx.clearRect(0,0,canvas.width, canvas.height); ctx.fillStyle = "white"; for(let i=0; i<40; i++) { ctx.beginPath(); ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, 0.6, 0, Math.PI*2); ctx.fill(); } setTimeout(() => requestAnimationFrame(draw), 400); }
+        draw();
+    }
+    const clean = t => t.trim().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, '');
+    function handleAuthStart() {
+        const king = clean(get('kingName').value); const queen = clean(get('queenName').value); const pass = get('secretPass').value;
+        if (!pass || !king || !queen) { triggerError("البيانات ناقصة يا روحي 🧸"); return; }
+        if ((king === "ضياء" || king === "ضيا") && (queen === "مني" || queen === "منى") && pass === "15/6/2005") {
+            get('scannerBox').classList.add('active'); get('holdTip').style.display = "block"; get('statusText').innerText = "جاري التحقق من البصمة..."; get('statusText').style.color = "var(--scan-green)";
+            scanTimer = setTimeout(() => {
+                if(get('rememberLogin').checked) localStorage.setItem('loginExpiry', new Date().getTime() + 86400000);
+                confetti({ particleCount: 150, spread: 70 }); get('loginPage').style.display = "none"; get('menuPage').classList.remove('hidden');
+            }, 1500);
+        } else triggerError("في حاجه غلط في الباسورد يقمري");
+    }
+    function triggerError(msg) { get('statusText').innerText = msg; get('statusText').style.color = "var(--error-red)"; document.body.classList.add('page-shake'); setTimeout(() => document.body.classList.remove('page-shake'), 300); }
+    function handleAuthStop() { clearTimeout(scanTimer); get('scannerBox').classList.remove('active'); get('holdTip').style.display = "none"; }
+    function openChatLock() { get('menuPage').classList.add('hidden'); get('chatLockPage').classList.remove('hidden'); get('chatPassCode').value = ""; get('chatLockError').style.display = "none"; }
+    function checkChatLock() {
+        if (get('chatPassCode').value.trim() === "بحبك يا بابا") { get('chatLockPage').classList.add('hidden'); get('chatPage').classList.remove('hidden'); confetti({ particleCount: 50 }); }
+        else { get('chatLockError').style.display = "block"; document.body.classList.add('page-shake'); setTimeout(() => document.body.classList.remove('page-shake'), 300); }
+    }
+    function closeChatLock() { get('chatLockPage').classList.add('hidden'); get('menuPage').classList.remove('hidden'); }
+    function closeChat() { get('chatPage').classList.add('hidden'); get('menuPage').classList.remove('hidden'); }
+    function initChatOptions() {
+        const list = get('options-list'); list.innerHTML = '';
+        chatData.forEach(item => { const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.innerText = item.q; btn.onclick = () => sendMsg(item.q, item.answers); list.appendChild(btn); });
+    }
+    function getSmartReply(question, answers) {
+        if (!replyMemory[question] || replyMemory[question].length === 0) {
+            replyMemory[question] = [...answers].sort(() => Math.random() - 0.5);
+        }
+        return replyMemory[question].shift();
+    }
+    function sendMsg(q, answers) {
+        const box = get('chat-box'); const u = document.createElement('div'); u.className = 'message msg-user'; u.innerText = q; box.appendChild(u); box.scrollTop = box.scrollHeight;
+        get('typing-indicator').style.display = 'block';
+        setTimeout(() => { 
+            get('typing-indicator').style.display = 'none'; 
+            const d = document.createElement('div'); d.className = 'message msg-diaa'; 
+            d.innerText = getSmartReply(q, answers);
+            box.appendChild(d); box.scrollTop = box.scrollHeight; 
+        }, 1000);
+    }
+    function openTree() { get('menuPage').classList.add('hidden'); get('treePage').classList.remove('hidden'); }
+    function closeTree() { get('treePage').classList.add('hidden'); get('menuPage').classList.remove('hidden'); }
+    function confirmLogout() { if(confirm("خروج؟")) { localStorage.removeItem('loginExpiry'); location.reload(); } }
+</script>
+</body>
+</html>
